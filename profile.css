@@ -426,6 +426,11 @@ html {
   text-shadow: 0 0 22px #36d7f444;
 }
 
+h1 em {
+  color: #9af4ff;
+  text-shadow: 0 0 22px #36d7f444;
+}
+
 @media (max-width: 1000px) {
   .ambient-one,
   .ambient-two {
