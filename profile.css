@@ -414,3 +414,12 @@ html {
     opacity: 0;
   }
 }
+
+.gradient-text {
+  background: none;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  color: #9af4ff;
+  -webkit-text-fill-color: #9af4ff;
+  text-shadow: 0 0 22px #36d7f444;
+}
