@@ -84,6 +84,8 @@ html {
 
 .ambient-one {
   animation: ambient-drift 13s ease-in-out infinite alternate;
+  right: 0;
+  transform-origin: right center;
 }
 
 .ambient-two {
@@ -437,6 +439,18 @@ html {
 
   .ambient-two {
     left: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .orbit {
+    width: min(340px, 34vw);
+    height: min(340px, 34vw);
+  }
+
+  .orbit-b {
+    width: min(250px, 25vw);
+    height: min(250px, 25vw);
   }
 }
 
