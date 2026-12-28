@@ -24,6 +24,16 @@ html {
   transition: transform 700ms cubic-bezier(.2, .75, .25, 1);
 }
 
+.profile-portrait::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 42%, #d9fbff20 48%, #ffffff80 50%, #8ceeff30 53%, transparent 60%);
+  transform: translateX(-120%) rotate(18deg);
+  animation: portrait-sheen 7s ease-in-out infinite;
+}
+
 .hero-art {
   perspective: 1100px;
   transform-style: preserve-3d;
@@ -129,8 +139,33 @@ html {
 .fact,
 .education-card,
 .contact-card {
+  position: relative;
   transform-style: preserve-3d;
   transition: transform 350ms cubic-bezier(.2, .75, .25, 1), border-color 250ms ease, box-shadow 350ms ease;
+}
+
+.skill-panel::after,
+.fact::after,
+.education-card::after,
+.contact-card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #71d5ef38, transparent 48%);
+  transition: opacity 250ms ease;
+}
+
+.skill-panel > *,
+.fact > *,
+.education-card > *,
+.contact-card > * {
+  position: relative;
+  z-index: 1;
+  transform: translateZ(16px);
 }
 
 .skill-panel:hover,
@@ -140,6 +175,20 @@ html {
   transform: perspective(900px) rotateX(4deg) rotateY(-4deg) translateY(-8px);
   border-color: #4a91b2;
   box-shadow: 0 24px 55px #0006, 0 0 25px #149bca18;
+}
+
+.skill-panel.is-tilting,
+.fact.is-tilting,
+.education-card.is-tilting,
+.contact-card.is-tilting {
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-8px) translateZ(10px);
+}
+
+.skill-panel.is-tilting::after,
+.fact.is-tilting::after,
+.education-card.is-tilting::after,
+.contact-card.is-tilting::after {
+  opacity: 1;
 }
 
 .timeline-item {
@@ -309,6 +358,12 @@ html {
   50% { transform: translateY(-10px) rotate(0deg); }
 }
 
+@keyframes portrait-sheen {
+  0%, 45% { opacity: 0; transform: translateX(-120%) rotate(18deg); }
+  55% { opacity: 1; }
+  75%, 100% { opacity: 0; transform: translateX(120%) rotate(18deg); }
+}
+
 @keyframes label-float {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -8px; }
@@ -372,6 +427,7 @@ html {
   .orbit-a,
   .orbit-b,
   .profile-portrait,
+  .profile-portrait::after,
   .floating-label,
   .ambient-one,
   .ambient-two,

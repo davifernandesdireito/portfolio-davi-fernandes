@@ -119,4 +119,23 @@ if (window.matchMedia('(pointer: fine)').matches && !prefersReducedMotion) {
       card.style.removeProperty('--pointer-y');
     });
   });
+  document.querySelectorAll('.skill-panel,.fact,.education-card,.contact-card').forEach(card=>{
+    card.addEventListener('pointermove',event=>{
+      const bounds=card.getBoundingClientRect();
+      const x=(event.clientX-bounds.left)/bounds.width;
+      const y=(event.clientY-bounds.top)/bounds.height;
+      card.style.setProperty('--tilt-x',`${(0.5-y)*10}deg`);
+      card.style.setProperty('--tilt-y',`${(x-0.5)*12}deg`);
+      card.style.setProperty('--pointer-x',`${x*100}%`);
+      card.style.setProperty('--pointer-y',`${y*100}%`);
+      card.classList.add('is-tilting');
+    });
+    card.addEventListener('pointerleave',()=>{
+      card.classList.remove('is-tilting');
+      card.style.removeProperty('--tilt-x');
+      card.style.removeProperty('--tilt-y');
+      card.style.removeProperty('--pointer-x');
+      card.style.removeProperty('--pointer-y');
+    });
+  });
 }
