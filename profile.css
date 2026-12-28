@@ -423,3 +423,41 @@ html {
   -webkit-text-fill-color: #9af4ff;
   text-shadow: 0 0 22px #36d7f444;
 }
+
+@media (max-width: 1000px) {
+  .ambient-one,
+  .ambient-two {
+    width: 100vw;
+    animation: ambient-pulse 8s ease-in-out infinite alternate;
+  }
+
+  .ambient-one {
+    right: 0;
+  }
+
+  .ambient-two {
+    left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: unset;
+    padding-block: 70px 45px;
+  }
+
+  .hero-art {
+    min-height: 340px;
+  }
+
+  .orbit {
+    width: min(410px, 86vw);
+    height: min(410px, 86vw);
+  }
+
+  .orbit-b {
+    width: min(300px, 64vw);
+    height: min(300px, 64vw);
+  }
+}
